@@ -1,5 +1,7 @@
 # PD Signoff Check
 
+Part of [hw-explainers](https://github.com/NguyenDinhNhatNguyen/hw-explainers), with the other hardware tools and the VS Code extension.
+
 Drop in a folder of Innovus, Tempus, Voltus and Pegasus reports and get a sign-off checklist: what passes, what fails, with the report line and a plain explanation. Compare two runs to see what got better or worse.
 
 **Live:** https://nguyendinhnhatnguyen.github.io/pd-signoff-check/
