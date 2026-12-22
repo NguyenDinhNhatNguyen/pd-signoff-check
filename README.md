@@ -1,60 +1,8 @@
-# PD Signoff Check
+# PD Signoff Check has moved
 
-Drop in a folder of Innovus, Tempus, Voltus and Pegasus reports and get a sign-off checklist: what passes, what fails, with the report line and a plain explanation. Compare two runs to see what got better or worse.
+PD Signoff Check now lives in **[hw-explainers](https://github.com/NguyenDinhNhatNguyen/hw-explainers/tree/main/apps/pd-signoff-check)**, together with the other hardware tools and the VS Code extension.
 
-**Live:** https://nguyendinhnhatnguyen.github.io/pd-signoff-check/
+- Use it: https://nguyendinhnhatnguyen.github.io/hw-explainers/pd-signoff-check/
+- Source, issues and history: https://github.com/NguyenDinhNhatNguyen/hw-explainers
 
-Everything runs in the browser. The page's CSP blocks all network requests, so report files never leave your machine.
-
-![Checklist](docs/screenshot-check.png)
-
-![Report viewer](docs/screenshot-viewer.png)
-
-## What it reads
-
-Reports are recognised by content, not file name. `.gz` files are unpacked in the browser.
-
-| Check | Report | Pass when |
-|---|---|---|
-| Setup, hold (P&R) | Innovus `timeDesign` summary | WNS ≥ 0 (`-0.000` is flagged for review). A negative WNS is only flagged for review when the run also has the Tempus report for that check, since Tempus is the sign-off number |
-| DRV | same summary | no net with max_tran, max_cap, max_fanout or max_length |
-| Density | same summary | not graded |
-| Setup, hold, recovery, removal (sign-off) | Tempus `report_timing` | no VIOLATED path |
-| Remaining violations (sign-off) | Tempus `report_constraint -all_violators` | every section says no paths or no violations |
-| DRC | Innovus `verify_drc` | 0 violations |
-| Connectivity | Innovus `verifyConnectivity` | no problems (power-net-only problems are flagged for review) |
-| Antenna | Innovus `verifyProcessAntenna` | `No Violations Found` |
-| DRC, antenna (sign-off) | Pegasus `result.sum`, or a short summary starting `Rules in database: N, rules with results: N, results: N` | `Total DRC Results` = 0, or `results: 0` |
-| LVS | Pegasus `.lvsrpt.cls` | `Run Result : MATCH` |
-| Placement | Innovus `checkPlace` | `No violations found` and 0 unplaced instances. A summary line counting violations above zero fails; other wording shows as unknown |
-| Logic equivalence | Conformal `report_verification` | `Compare Results: PASS` (`ABORT` is flagged for review, `FAIL` fails) |
-| IR drop | Voltus `*.main.rpt`, `*.layerbased_ir.rpt` | `Number of Violations` = 0 |
-| Power | `report_power` | not graded |
-
-When you compare two runs, a check that appears several times (IR scenarios, base and unc STA) is paired by its path inside each run folder. Runs laid out differently are paired by the closest file path (for example `dyn_act0.1/VDD.main.rpt` with `ir_vdd_dyn_act0.1_main.rpt`); the Report column shows both files, so check the pairing there. Two equally close candidates are left unpaired, shown as new or gone, never guessed.
-
-Limits come only from the reports themselves (for example Voltus `Threshold`). Wording the app has not seen is shown as **Unknown**, never guessed.
-
-## Use
-
-1. Open the page, choose a folder (or drag one in).
-2. **Checklist** shows each check with its numbers. **Open** shows the report line and an explanation.
-3. **Compare runs** takes run A and run B. A check counts as slipped only when its status got worse, a smaller but still passing slack is shown as Worse without failing the run.
-
-![Compare runs](docs/screenshot-compare.png)
-
-## Limits
-
-- Explanations are general advice, not the rule deck or technology documents.
-- Calibre, ICV, OpenROAD reports and Voltus images are not read.
-- Samples are a made-up SoC, not a real chip.
-
-## Develop
-
-No build step. Open `site/index.html`, or serve `site/` with any static server.
-
-```
-node tests/run.js
-```
-
-MIT licence.
+This repository is archived. Its old page redirects to the new one.

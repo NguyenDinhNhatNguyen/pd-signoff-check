@@ -1,8 +1,0 @@
-{
-  "name": "pd-signoff-check",
-  "version": "0.1.0",
-  "private": true,
-  "description": "Sign-off checklist for Innovus, Tempus, Voltus and Pegasus reports, in the browser",
-  "scripts": {"test": "node tests/run.js"},
-  "license": "MIT"
-}
