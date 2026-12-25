@@ -1,8 +1,13 @@
 {
   "name": "pd-signoff-check",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
-  "description": "Sign-off checklist for Innovus, Tempus, Voltus and Pegasus reports, in the browser",
-  "scripts": {"test": "node tests/run.js"},
+  "description": "Sign-off checklist for Innovus, Tempus, Voltus and Pegasus reports, in the browser or on the command line",
+  "bin": {
+    "pd-signoff-check": "cli.js"
+  },
+  "scripts": {
+    "test": "node tests/run.js && node tests/cli.js"
+  },
   "license": "MIT"
 }

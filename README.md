@@ -45,8 +45,21 @@ Limits come only from the reports themselves (for example Voltus `Threshold`). W
 
 ![Compare runs](docs/screenshot-compare.png)
 
+### Command line
+
+The same checks run in a terminal or a script, with Node 18 or later and no install:
+
+```
+git clone https://github.com/NguyenDinhNhatNguyen/pd-signoff-check
+node pd-signoff-check/cli.js check   <run folder>
+node pd-signoff-check/cli.js compare <run A folder> <run B folder>
+```
+
+Each row names the report line it comes from. Add `--json` for machine-readable output. Exit code: 0 nothing fails (check) or nothing slipped (compare), 1 a check fails or a status got worse, 2 a usage or file error, so it can gate a `make` target or a CI job.
+
 ## Limits
 
+- It reads only the text reports the tools write. It never opens the layout, so it tells how many DRC results each rule has or which layer drops most voltage, not where on the chip they are or why. For that, use the Pegasus results viewer or the Voltus IR map.
 - Explanations are general advice, not the rule deck or technology documents.
 - Calibre, ICV, OpenROAD reports and Voltus images are not read.
 - Samples are a made-up SoC, not a real chip.
@@ -56,7 +69,7 @@ Limits come only from the reports themselves (for example Voltus `Threshold`). W
 No build step. Open `site/index.html`, or serve `site/` with any static server.
 
 ```
-node tests/run.js
+npm test
 ```
 
 MIT licence.
